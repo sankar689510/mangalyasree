@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Admin Panel</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-900 text-white p-10">
+
+    <h1 class="text-3xl mb-6">Admin Panel</h1>
+
+    <table class="w-full border">
+
+        <thead>
+
+            <tr class="bg-gray-700">
+
+                <th class="p-2">Photo</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Location</th>
+                <th>Action</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="users"></tbody>
+
+    </table>
+
+    <script>
+
+        const API = "http://localhost:5000"
+        const token = localStorage.getItem("token")
+
+        async function loadUsers() {
+
+            const res = await fetch(API + "/api/admin/users", {
+                headers: { Authorization: token }
+            })
+
+            const users = await res.json()
+
+            const table = document.getElementById("users")
+
+            table.innerHTML = ""
+
+            users.forEach(u => {
+
+                table.innerHTML += `
+
+<tr class="border-b">
+
+<td class="p-2">
+
+<img src="${API}/uploads/${u.profile_photo || "default.jpg"}"
+class="w-12 h-12 rounded-full">
+
+</td>
+
+<td>${u.name}</td>
+
+<td>${u.email}</td>
+
+<td>${u.location || "-"}</td>
+
+<td>
+
+<button onclick="deleteUser(${u.id})"
+class="bg-red-500 px-3 py-1 rounded">
+
+Delete
+
+</button>
+
+</td>
+
+</tr>
+
+`
+
+            })
+
+        }
+
+        async function deleteUser(id) {
+
+            if (!confirm("Delete this user?")) return
+
+            await fetch(API + "/api/admin/users/" + id, {
+                method: "DELETE",
+                headers: { Authorization: token }
+            })
+
+            loadUsers()
+
+        }
+
+        loadUsers()
+
+    </script>
+
+</body>
+
+</html>

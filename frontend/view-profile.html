@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>Profile</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+
+    <style>
+        body {
+            background: #020617;
+            overflow-x: hidden;
+            color: white;
+        }
+
+        #particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .blob {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #facc15, #f59e0b);
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: .25;
+            animation: moveBlob 20s infinite alternate;
+        }
+
+        .blob2 {
+            background: radial-gradient(circle, #38bdf8, #6366f1);
+            top: 400px;
+            right: -100px;
+            animation-duration: 25s;
+        }
+
+        @keyframes moveBlob {
+            from {
+                transform: translateY(0)
+            }
+
+            to {
+                transform: translateY(-200px)
+            }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border-radius: 14px;
+            padding: 40px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div id="particles"></div>
+
+    <div class="blob"></div>
+    <div class="blob blob2"></div>
+
+
+    <!-- NAVBAR -->
+
+    <nav class="flex justify-between items-center px-10 py-6 bg-white/10 backdrop-blur">
+
+        <a href="dashboard.html"
+            class="flex items-center gap-3 h-12 object-contain hover:scale-105 transition cursor-pointer">
+
+            <img src="images/logo.png" alt="Mangalyasree" class="h-12 object-contain cursor-pointer">
+
+        </a>
+
+        <div class="space-x-6">
+
+            <a href="dashboard.html" class="px-4 py-2 rounded-lg bg-yellow-400 text-black font-semibold 
+hover:bg-yellow-300 hover:scale-105 hover:shadow-lg transition duration-200">Home</a>
+            <a href="matches.html" class="px-4 py-2 rounded-lg bg-yellow-400 text-black font-semibold 
+hover:bg-yellow-300 hover:scale-105 hover:shadow-lg transition duration-200">Matches</a>
+            <a href="interests.html" class="px-4 py-2 rounded-lg bg-yellow-400 text-black font-semibold 
+hover:bg-yellow-300 hover:scale-105 hover:shadow-lg transition duration-200">Interests</a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- PROFILE -->
+
+    <div class="max-w-5xl mx-auto mt-16 px-6">
+
+        <h1 class="text-3xl font-bold mb-10 text-center">
+            Profile Details
+        </h1>
+
+        <div id="profile"></div>
+
+    </div>
+
+
+    <script>
+
+        /* particles */
+
+        tsParticles.load("particles", {
+
+            particles: {
+                number: { value: 60 },
+                color: { value: "#ffffff" },
+                links: { enable: true, color: "#ffffff", opacity: 0.1 },
+                move: { enable: true, speed: 1 },
+                size: { value: 2 },
+                opacity: { value: 0.5 }
+            }
+
+        })
+
+
+
+        async function loadProfile() {
+
+            const token = localStorage.getItem("token")
+
+            const params = new URLSearchParams(window.location.search)
+
+            const id = params.get("id")
+
+            const res = await fetch(`http://localhost:5000/api/profile/${id}`, {
+
+                headers: { Authorization: token }
+
+            })
+
+            const user = await res.json()
+
+            const div = document.getElementById("profile")
+
+            div.innerHTML = `
+
+<div class="card grid md:grid-cols-2 gap-10 items-center">
+
+<div class="flex justify-center">
+
+<img src="http://localhost:5000/uploads/${user.profile_photo || "default.jpg"}"
+class="w-56 h-56 rounded-full border-4 border-yellow-400 object-cover shadow-xl">
+
+</div>
+
+<div>
+
+<h2 class="text-2xl font-bold mb-6">
+${user.name || "No Name"}
+</h2>
+
+<div class="space-y-3 text-gray-300">
+
+<p><b>Education:</b> ${user.education || "-"}</p>
+<p><b>Profession:</b> ${user.profession || "-"}</p>
+<p><b>Location:</b> ${user.location || "-"}</p>
+<p><b>Nakshatra:</b> ${user.nakshatra || "-"}</p>
+<p><b>Rashi:</b> ${user.rashi || "-"}</p>
+
+</div>
+
+<div class="mt-6 flex gap-4">
+
+<button onclick="sendInterest(${user.id})"
+class="bg-green-500 px-6 py-2 rounded hover:scale-105 transition">
+
+Send Interest
+
+</button>
+
+<a href="matches.html">
+
+<button class="bg-yellow-400 text-black px-6 py-2 rounded hover:scale-105 transition">
+
+Back
+
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+`
+
+        }
+
+
+
+        async function sendInterest(receiver_id) {
+
+            const token = localStorage.getItem("token")
+
+            await fetch("http://localhost:5000/api/interests/send", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: token
+                },
+
+                body: JSON.stringify({ receiver_id })
+
+            })
+
+            alert("Interest Sent")
+
+        }
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+
+        window.onload = function () {
+            window.scrollTo(0, 0);
+        };
+
+        loadProfile()
+
+    </script>
+
+</body>
+
+</html>

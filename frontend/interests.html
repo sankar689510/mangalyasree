@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Interests</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+
+    <style>
+        body {
+            background: #020617;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        #particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* glass cards */
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border-radius: 14px;
+            padding: 25px;
+            transition: .3s;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /* tabs */
+
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: .2s;
+        }
+
+        .tab:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .active-tab {
+            background: #facc15;
+            color: black;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div id="particles"></div>
+
+    <!-- NAVBAR -->
+
+    <nav class="flex justify-between items-center px-10 py-6 bg-white/10 backdrop-blur">
+
+        <a href="dashboard.html" class="flex items-center gap-3 hover:scale-105 transition">
+
+            <img src="images/logo.png" class="h-12 object-contain">
+
+        </a>
+
+        <div class="space-x-6">
+
+            <a href="dashboard.html" class="px-4 py-2 rounded-lg bg-yellow-400 text-black font-semibold 
+hover:bg-yellow-300 hover:scale-105 hover:shadow-lg transition duration-200">Home</a>
+            <a href="matches.html" class="px-4 py-2 rounded-lg bg-yellow-400 text-black font-semibold 
+hover:bg-yellow-300 hover:scale-105 hover:shadow-lg transition duration-200">Matches</a>
+            <a href="profile.html" class="px-4 py-2 rounded-lg bg-yellow-400 text-black font-semibold 
+hover:bg-yellow-300 hover:scale-105 hover:shadow-lg transition duration-200">Profile</a>
+
+            <button onclick="logout()"
+                class="px-4 py-2 rounded-lg bg-red-500 hover:bg-red-600 hover:scale-105 transition">
+                Logout
+            </button>
+
+        </div>
+
+    </nav>
+
+    <!-- PAGE -->
+
+    <div class="max-w-6xl mx-auto px-6 mt-14">
+
+        <h1 class="text-3xl font-bold mb-4">
+            Interests
+        </h1>
+
+        <p class="text-gray-400 mb-6">
+            You have <span id="interestCount">0</span> interests
+        </p>
+
+        <!-- TABS -->
+
+        <div class="flex gap-4 mb-8">
+
+            <div id="receivedTab" class="tab active-tab" onclick="showReceived()">
+                Received
+            </div>
+
+            <div id="sentTab" class="tab" onclick="showSent()">
+                Sent
+            </div>
+
+        </div>
+
+        <div id="interests" class="grid md:grid-cols-3 gap-8"></div>
+
+    </div>
+
+    <script>
+
+        /* particles background */
+
+        tsParticles.load("particles", {
+            particles: {
+                number: { value: 60 },
+                color: { value: "#ffffff" },
+                links: { enable: true, color: "#ffffff", opacity: 0.1 },
+                move: { enable: true, speed: 1 },
+                size: { value: 2 },
+                opacity: { value: 0.5 }
+            }
+        })
+
+        const API = "http://localhost:5000"
+
+        const token = localStorage.getItem("token")
+
+        if (!token) {
+            window.location = "login.html"
+        }
+
+        /* logout */
+
+        function logout() {
+            localStorage.clear()
+            window.location = "index.html"
+        }
+
+        /* tab switching */
+
+        function setActive(tab) {
+
+            document.getElementById("receivedTab").classList.remove("active-tab")
+            document.getElementById("sentTab").classList.remove("active-tab")
+
+            document.getElementById(tab).classList.add("active-tab")
+
+        }
+
+        /* received interests */
+
+        async function showReceived() {
+
+            setActive("receivedTab")
+
+            const container = document.getElementById("interests")
+
+            container.innerHTML = `<div class="col-span-3 text-center text-gray-400">
+Loading interests...
+</div>`
+
+            const res = await fetch(API + "/api/interests/received", {
+                headers: { Authorization: token }
+            })
+
+            const data = await res.json()
+
+            document.getElementById("interestCount").innerText = data.length
+
+            renderCards(data, true)
+
+        }
+
+        /* sent interests */
+
+        async function showSent() {
+
+            setActive("sentTab")
+
+            const container = document.getElementById("interests")
+
+            container.innerHTML = `<div class="col-span-3 text-center text-gray-400">
+Loading interests...
+</div>`
+
+            const res = await fetch(API + "/api/interests/sent", {
+                headers: { Authorization: token }
+            })
+
+            const data = await res.json()
+
+            document.getElementById("interestCount").innerText = data.length
+
+            renderCards(data, false)
+
+        }
+
+        /* render cards */
+
+        function renderCards(data, received) {
+
+            const container = document.getElementById("interests")
+
+            container.innerHTML = ""
+
+            if (data.length === 0) {
+
+                container.innerHTML = `
+<div class="col-span-3 text-center text-gray-400">
+No interests found
+</div>
+`
+
+                return
+            }
+
+            data.forEach(i => {
+
+                container.innerHTML += `
+
+<div class="card">
+
+<div class="flex flex-col items-center">
+
+<img src="http://localhost:5000/uploads/${i.profile_photo || "default.jpg"}"
+class="w-28 h-28 rounded-full object-cover border-4 border-yellow-400 mb-4">
+
+<h3 class="text-xl font-bold mb-2">
+${i.name || "User"}
+</h3>
+
+<p class="text-gray-300 text-sm">
+${i.education || "-"}
+</p>
+
+<p class="text-gray-400 text-sm mb-3">
+${i.location || "-"}
+</p>
+
+<a href="view-profile.html?id=${received ? i.sender_id : i.receiver_id}"
+class="text-blue-400 text-sm mb-4 hover:underline">
+View Profile
+</a>
+
+${received
+                        ? `
+<div class="flex gap-3">
+
+<button onclick="accept(${i.id})"
+class="bg-green-500 px-4 py-2 rounded hover:scale-105 transition">
+Accept
+</button>
+
+<button onclick="reject(${i.id})"
+class="bg-red-500 px-4 py-2 rounded hover:scale-105 transition">
+Reject
+</button>
+
+</div>
+`
+                        :
+                        `<span class="${i.status === "accepted"
+                            ? "text-green-400"
+                            : i.status === "rejected"
+                                ? "text-red-400"
+                                : "text-yellow-400"
+                        }">
+${i.status || "Pending"}
+</span>`
+                    }
+
+</div>
+
+</div>
+
+`
+            })
+
+        }
+
+        /* accept interest */
+
+        async function accept(id) {
+
+            await fetch(API + "/api/interests/accept", {
+
+                method: "PUT",
+
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: token
+                },
+
+                body: JSON.stringify({ interest_id: id })
+
+            })
+
+            alert("Interest Accepted")
+
+            showReceived()
+
+        }
+
+        /* reject interest */
+
+        async function reject(id) {
+
+            await fetch(API + "/api/interests/reject", {
+
+                method: "PUT",
+
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: token
+                },
+
+                body: JSON.stringify({ interest_id: id })
+
+            })
+
+            alert("Interest Rejected")
+
+            showReceived()
+
+        }
+
+        /* default load */
+
+        showReceived()
+
+    </script>
+
+</body>
+
+</html>

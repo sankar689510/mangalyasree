@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>User Dashboard</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+
+    <style>
+        body {
+            background: #020617;
+            overflow-x: hidden;
+            color: white;
+        }
+
+        /* floating blobs */
+
+        .blob {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #facc15, #f59e0b);
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: .25;
+            animation: moveBlob 20s infinite alternate;
+        }
+
+        .blob2 {
+            background: radial-gradient(circle, #38bdf8, #6366f1);
+            top: 400px;
+            right: -100px;
+            animation-duration: 25s;
+        }
+
+        @keyframes moveBlob {
+            from {
+                transform: translateY(0)
+            }
+
+            to {
+                transform: translateY(-200px)
+            }
+        }
+
+        /* particles */
+
+        #particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* glass cards */
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 14px;
+            padding: 30px;
+            transition: .3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        #particle canvas {
+            pointer-events: none;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div id="particles"></div>
+
+    <div class="blob"></div>
+    <div class="blob blob2"></div>
+
+    <!-- NAVBAR -->
+
+    <nav class="flex justify-between items-center px-10 py-6 bg-white/10 backdrop-blur">
+
+        <a href="dashboard.html"
+            class="flex items-center gap-3 h-12 object-contain hover:scale-105 transition cursor-pointer">
+
+            <img src="images/logo.png" alt="Mangalyasree" class="h-12 object-contain cursor-pointer">
+
+        </a>
+
+        <div class="space-x-6">
+
+            <a href="matches.html" class="px-4 py-2 rounded-lg bg-yellow-400 text-black font-semibold 
+hover:bg-yellow-300 hover:scale-105 hover:shadow-lg transition duration-200">
+                Matches
+            </a>
+            <a href="interests.html" class="px-4 py-2 rounded-lg bg-yellow-400 text-black font-semibold 
+hover:bg-yellow-300 hover:scale-105 hover:shadow-lg transition duration-200">
+                Interests
+            </a>
+            <a href="profile.html" class="px-4 py-2 rounded-lg bg-yellow-400 text-black font-semibold 
+hover:bg-yellow-300 hover:scale-105 hover:shadow-lg transition duration-200">
+                Profile
+            </a>
+
+            <button onclick="logout()"
+                class="px-4 py-2 rounded-lg bg-red-500 hover:bg-red-600 hover:scale-105 transition">
+                Logout
+            </button>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- HERO / WELCOME -->
+
+    <section class="text-center py-16">
+
+        <h1 class="text-4xl font-bold mb-4">
+
+            Welcome <span id="username" class="text-yellow-400"></span>
+
+        </h1>
+
+        <p class="text-gray-300">
+            Manage your profile and discover compatible matches.
+        </p>
+
+    </section>
+
+
+
+    <!-- QUICK STATS -->
+
+    <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8 mb-14 px-6">
+
+        <div class="card text-center">
+
+            <h3 class="text-3xl font-bold text-yellow-400" id="matchCount">
+                0
+            </h3>
+
+            <p class="text-gray-300 mt-2">
+                Matches Available
+            </p>
+
+        </div>
+
+        <div class="card text-center">
+
+            <h3 class="text-3xl font-bold text-yellow-400" id="interestCount">
+                0
+            </h3>
+
+            <p class="text-gray-300 mt-2">
+                Interests Received
+            </p>
+
+        </div>
+
+        <div class="card text-center">
+
+            <h3 class="text-3xl font-bold text-yellow-400" id="profilePercent">
+                0%
+            </h3>
+
+            <p class="text-gray-300 mt-2">
+                Profile Completion
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ACTION CARDS -->
+
+    <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-10 px-6 pb-20">
+
+
+        <!-- Matches -->
+
+        <div class="card text-center">
+
+            <h3 class="text-xl font-semibold mb-3">
+                Browse Matches
+            </h3>
+
+            <p class="text-gray-300 mb-6">
+                Find compatible profiles based on preferences.
+            </p>
+
+            <a href="matches.html">
+
+                <button class="bg-yellow-400 text-black px-6 py-2 rounded hover:scale-105 transition">
+
+                    View Matches
+
+                </button>
+
+            </a>
+
+        </div>
+
+
+
+        <!-- Interests -->
+
+        <div class="card text-center">
+
+            <h3 class="text-xl font-semibold mb-3">
+                Interests
+            </h3>
+
+            <p class="text-gray-300 mb-6">
+                Check proposals which are sent or received by you.
+            </p>
+
+            <a href="interests.html">
+
+                <button class="bg-yellow-400 text-black px-6 py-2 rounded hover:scale-105 transition">
+
+                    View Interests
+
+                </button>
+
+            </a>
+
+        </div>
+
+
+
+        <!-- Profile -->
+
+        <div class="card text-center">
+
+            <h3 class="text-xl font-semibold mb-3">
+                My Profile
+            </h3>
+
+            <p class="text-gray-300 mb-6">
+                Update your personal and family details.
+            </p>
+
+            <a href="profile.html">
+
+                <button class="bg-yellow-400 text-black px-6 py-2 rounded hover:scale-105 transition">
+
+                    Open Profile
+
+                </button>
+
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+
+    <script>
+
+        /* particles */
+
+        tsParticles.load("particles", {
+            particles: {
+                number: { value: 60 },
+                color: { value: "#ffffff" },
+                links: { enable: true, color: "#ffffff", opacity: 0.1 },
+                move: { enable: true, speed: 1 },
+                size: { value: 2 },
+                opacity: { value: 0.5 }
+            },
+            background: { color: "transparent" }
+        })
+
+        const token = localStorage.getItem("token")
+
+        if (!token) {
+            window.location = "login.html"
+        }
+
+        const API = "http://localhost:5000"
+
+
+
+        async function loadUser() {
+
+            const res = await fetch(API + "/api/profile/me", {
+                headers: { Authorization: token }
+            })
+
+            const user = await res.json()
+
+            document.getElementById("username").innerText = user.name || "User"
+
+
+            /* profile completion */
+
+            const fields = [
+                user.name,
+                user.gender,
+                user.phone,
+                user.education,
+                user.profession,
+                user.salary,
+                user.location,
+                user.nakshatra,
+                user.rashi,
+                user.height
+            ]
+
+            let filled = fields.filter(f => f).length
+
+            let percent = Math.round((filled / fields.length) * 100)
+
+            document.getElementById("profilePercent").innerText = percent + "%"
+
+        }
+
+
+
+        function logout() {
+
+            localStorage.clear()
+            window.location = "index.html"
+
+        }
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+
+        window.onload = function () {
+            window.scrollTo(0, 0);
+        };
+
+
+        loadUser()
+
+    </script>
+
+</body>
+
+</html>

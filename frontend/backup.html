@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mangalyasree Matrimony</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <style>
+        body {
+            background: #020617;
+            overflow-x: hidden;
+            color: white;
+        }
+
+        @keyframes spinSlow {
+            from {
+                transform: rotate(0deg)
+            }
+
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("images/temple-pattern.jpg");
+            background-size: 400px;
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .animate-spin-slow {
+            animation: spinSlow 60s linear infinite;
+        }
+
+        /* floating blobs */
+
+        .blob {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #facc15, #f59e0b);
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: .25;
+            animation: moveBlob 20s infinite alternate;
+        }
+
+        .blob2 {
+            background: radial-gradient(circle, #f472b6, #ec4899);
+            top: 400px;
+            right: -100px;
+            animation-duration: 25s;
+        }
+
+        @keyframes moveBlob {
+            from {
+                transform: translateY(0)
+            }
+
+            to {
+                transform: translateY(-200px)
+            }
+        }
+
+        /* glass cards */
+
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        /* particles layer */
+
+        #particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* floating hearts */
+
+        .heart {
+            position: fixed;
+            color: #ff4d6d;
+            font-size: 18px;
+            animation: floatHeart 6s linear infinite;
+            opacity: .7;
+            pointer-events: none;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) scale(0)
+            }
+
+            100% {
+                transform: translateY(-10vh) scale(1)
+            }
+        }
+
+        /* couple silhouette */
+
+        .couple {
+            font-size: 120px;
+            opacity: .15;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -20px;
+            animation: coupleFloat 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes coupleFloat {
+            from {
+                transform: translateX(-50%) translateY(0)
+            }
+
+            to {
+                transform: translateX(-50%) translateY(-20px)
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div id="particles"></div>
+    <div class="pattern"></div>
+    <div class="blob"></div>
+    <div class="blob blob2"></div>
+
+
+    <!-- NAVBAR -->
+
+    <nav class="flex justify-between items-center px-10 py-6 glass">
+
+
+        <a href="index.html"
+            class="flex items-center gap-3 h-12 object-contain hover:scale-105 transition cursor-pointer">
+
+            <img src="images/logo.png" alt="Mangalyasree" class="h-12 object-contain cursor-pointer">
+
+        </a>
+
+        <div class="flex items-center gap-8 text-gray-200 font-medium">
+
+            <a href="index.html" class="hover:text-yellow-400 transition duration-300">
+                Home
+            </a>
+
+            <a href="register.html"
+                class="px-4 py-2 rounded-lg bg-yellow-400 text-black font-semibold hover:bg-yellow-300 transition">
+                Register
+            </a>
+
+            <a href="login.html" class="px-4 py-2 border border-white/30 rounded-lg hover:bg-white/10 transition">
+                Login
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- HERO -->
+
+    <section class="relative text-center py-32 px-6">
+        <div class="absolute inset-0 flex justify-center items-center pointer-events-none">
+
+            <img src="images/mandala.png" class="w-[500px] opacity-20 animate-spin-slow">
+
+        </div>
+
+        <h2 class="text-6xl font-extrabold mb-6 text-transparent bg-clip-text 
+bg-gradient-to-r from-yellow-300 via-orange-400 to-pink-500 animate-pulse" data-aos="fade-up">
+
+            Find Your Perfect Life Partner
+
+        </h2>
+
+        <p class="text-gray-300 max-w-xl mx-auto mb-10" data-aos="fade-up" data-aos-delay="200">
+
+            Mangalyasree connects families through tradition,
+            trust and compatibility.
+
+        </p>
+
+        <a href="register.html">
+
+            <button class="bg-gradient-to-r from-yellow-400 to-orange-500 
+text-black px-10 py-4 rounded-full text-lg font-semibold
+hover:scale-110 transition" data-aos="zoom-in" data-aos-delay="400">
+
+                Register Free
+
+            </button>
+
+        </a>
+
+
+    </section>
+
+
+    <!-- PARALLAX TRUST SECTION -->
+
+    <section class="relative h-[350px] flex items-center justify-center text-center">
+
+        <div class="absolute inset-0 bg-fixed bg-center bg-cover"
+            style="background-image:url('/images/couple.jpg'); opacity:.25">
+        </div>
+
+        <div class="relative z-10">
+
+            <h2 class="text-3xl font-bold" data-aos="fade-up">
+                Trusted Matrimonial Platform
+            </h2>
+
+            <p class="text-gray-300 mt-4" data-aos="fade-up" data-aos-delay="200">
+                Helping families find the right match with values and compatibility.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- STATS -->
+
+    <section class="grid md:grid-cols-3 gap-10 px-12 py-24 text-center">
+
+        <div data-aos="fade-up">
+            <h3 class="text-4xl font-bold text-yellow-400 counter" data-target="500">0</h3>
+            <p class="text-gray-300 mt-2">Profiles Created</p>
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="200">
+            <h3 class="text-4xl font-bold text-yellow-400 counter" data-target="120">0</h3>
+            <p class="text-gray-300 mt-2">Successful Matches</p>
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="400">
+            <h3 class="text-4xl font-bold text-yellow-400 counter" data-target="50">0</h3>
+            <p class="text-gray-300 mt-2">Communities Connected</p>
+        </div>
+
+    </section>
+
+
+    <!-- SUCCESS STORIES -->
+
+    <section class="py-24 bg-white/5">
+
+        <h2 class="text-3xl font-bold text-center mb-12">
+            Success Stories
+        </h2>
+
+        <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10">
+
+            <div class="glass p-6 rounded-xl">
+
+                <p class="text-gray-300">
+                    "We found the perfect match through Mangalyasree.
+                    The platform made the process easy and trustworthy."
+                </p>
+
+                <h4 class="mt-4 font-semibold">
+                    Arjun & Lakshmi
+                </h4>
+
+            </div>
+
+            <div class="glass p-6 rounded-xl">
+
+                <p class="text-gray-300">
+                    "Our families connected instantly and we are grateful
+                    for this platform."
+                </p>
+
+                <h4 class="mt-4 font-semibold">
+                    Gautham & Ananya
+                </h4>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CTA -->
+
+    <section class="text-center py-24">
+
+        <h2 class="text-4xl font-bold mb-6">
+            Start Your Journey Today
+        </h2>
+
+        <p class="text-gray-300 mb-8">
+            Create your profile and discover compatible matches.
+        </p>
+
+        <a href="register.html">
+
+            <button class="bg-gradient-to-r from-yellow-400 to-orange-500 
+text-black px-10 py-4 rounded-full text-lg font-semibold
+hover:scale-110 transition">
+
+                Create Profile
+
+            </button>
+
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="py-12 text-center bg-white/5">
+
+        <h3 class="text-xl font-bold mb-2">
+            Mangalyasree Matrimony
+        </h3>
+
+        <p class="text-gray-400">
+            Connecting families with trust and tradition
+        </p>
+
+        <p class="text-gray-500 mt-4 text-sm">
+            © 2026 Mangalyasree
+        </p>
+
+    </footer>
+
+
+    <script>
+
+        /* scroll animations */
+
+        AOS.init({
+            duration: 1200,
+            once: true
+        })
+
+        /* particles */
+
+        tsParticles.load("particles", {
+            particles: {
+                number: { value: 60 },
+                color: { value: "#ffffff" },
+                links: { enable: true, color: "#ffffff", opacity: 0.1 },
+                move: { enable: true, speed: 1 },
+                size: { value: 2 },
+                opacity: { value: 0.5 }
+            },
+            background: { color: "transparent" }
+        })
+
+        /* animated counters */
+
+        const counters = document.querySelectorAll(".counter")
+
+        counters.forEach(counter => {
+
+            counter.innerText = "0"
+
+            const update = () => {
+
+                const target = +counter.getAttribute("data-target")
+                const c = +counter.innerText
+                const increment = target / 100
+
+                if (c < target) {
+                    counter.innerText = Math.ceil(c + increment)
+                    setTimeout(update, 20)
+                } else {
+                    counter.innerText = target
+                }
+
+            }
+
+            update()
+
+        })
+
+        /* floating hearts */
+
+        setInterval(() => {
+
+            const heart = document.createElement("div")
+            heart.className = "heart"
+            heart.innerHTML = "❤"
+
+            heart.style.left = Math.random() * 100 + "vw"
+
+            document.body.appendChild(heart)
+
+            setTimeout(() => heart.remove(), 6000)
+
+        }, 700)
+
+        /* login detection */
+
+        const token = localStorage.getItem("token")
+
+        if (token) {
+
+            document.getElementById("navLinks").innerHTML = `
+<a href="dashboard.html">Dashboard</a>
+<a href="matches.html">Matches</a>
+<a href="interests.html">Interests</a>
+<a href="profile.html">Profile</a>
+<button onclick="logout()" class="bg-red-500 px-3 py-1 rounded">Logout</button>
+`
+
+        }
+
+        function logout() {
+            localStorage.clear()
+            window.location = "index.html"
+        }
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+
+        window.onload = function () {
+            window.scrollTo(0, 0);
+        };
+
+    </script>
+
+</body>
+
+</html>

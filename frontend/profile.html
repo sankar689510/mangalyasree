@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>My Profile</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+
+    <style>
+        body {
+            background: #020617;
+            overflow-x: hidden;
+            color: white;
+        }
+
+        /* animated blobs */
+
+        .blob {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #facc15, #f59e0b);
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: .25;
+            animation: moveBlob 20s infinite alternate;
+        }
+
+        .blob2 {
+            background: radial-gradient(circle, #38bdf8, #6366f1);
+            top: 400px;
+            right: -100px;
+            animation-duration: 25s;
+        }
+
+        @keyframes moveBlob {
+            from {
+                transform: translateY(0)
+            }
+
+            to {
+                transform: translateY(-200px)
+            }
+        }
+
+        /* particles */
+
+        #particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* glass card */
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        .input {
+
+            width: 100%;
+            padding: 10px;
+
+            border-radius: 6px;
+            border: none;
+
+            background-color: #ffffff !important;
+            color: #111 !important;
+
+        }
+
+        /* when disabled */
+
+        .input:disabled {
+            background-color: #9ca3af !important;
+            color: #111 !important;
+            opacity: 1;
+        }
+
+        /* remove browser default styling */
+
+        select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div id="particles"></div>
+
+    <div class="blob"></div>
+    <div class="blob blob2"></div>
+
+
+    <nav class="flex justify-between p-6 bg-white/10 backdrop-blur">
+
+        <a href="dashboard.html"
+            class="flex items-center gap-3 h-12 object-contain hover:scale-105 transition cursor-pointer">
+
+            <img src="images/logo.png" alt="Mangalyasree" class="h-12 object-contain cursor-pointer">
+
+        </a>
+
+        <div class="space-x-6">
+
+            <a href="dashboard.html" class="px-4 py-2 rounded-lg bg-yellow-400 text-black font-semibold 
+hover:bg-yellow-300 hover:scale-105 hover:shadow-lg transition duration-200">Home</a>
+            <a href="matches.html" class="px-4 py-2 rounded-lg bg-yellow-400 text-black font-semibold 
+hover:bg-yellow-300 hover:scale-105 hover:shadow-lg transition duration-200">Matches</a>
+            <a href="interests.html" class="px-4 py-2 rounded-lg bg-yellow-400 text-black font-semibold 
+hover:bg-yellow-300 hover:scale-105 hover:shadow-lg transition duration-200">Interests</a>
+
+            <button onclick="logout()"
+                class="px-4 py-2 rounded-lg bg-red-500 hover:bg-red-600 hover:scale-105 transition">
+                Logout
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <div class="max-w-4xl mx-auto mt-12">
+
+        <div class="card">
+
+            <h2 class="text-2xl font-bold mb-6">
+                My Profile
+            </h2>
+
+
+            <!-- PROFILE PHOTO -->
+
+            <div class="flex justify-center mb-6">
+
+                <div class="relative w-32 h-32">
+
+                    <img id="photoPreview" src="https://via.placeholder.com/150"
+                        class="w-32 h-32 rounded-full object-cover border-4 border-yellow-400">
+
+                    <label for="photo"
+                        class="absolute bottom-0 right-0 bg-yellow-400 text-black p-2 rounded-full cursor-pointer hover:scale-110 transition">
+
+                        📷
+
+                    </label>
+
+                    <input type="file" id="photo" class="hidden">
+
+                </div>
+
+            </div>
+
+
+            <!-- PROFILE COMPLETION -->
+
+            <div class="mb-6">
+
+                <div class="flex justify-between text-sm mb-1">
+                    <span>Profile Completion</span>
+                    <span id="progressText">0%</span>
+                </div>
+
+                <div class="w-full bg-gray-700 rounded h-2">
+
+                    <div id="progressBar" class="bg-yellow-400 h-2 rounded" style="width:0%">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="grid grid-cols-2 gap-6">
+
+                <input id="name" placeholder="Full Name" class="input">
+
+                <select id="gender" class="input">
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+                <select id="community" class="input">
+
+                    <option value="">Select Community</option>
+
+                    <option>Namboothiri</option>
+                    <option>Iyer</option>
+                    <option>Iyengar</option>
+                    <option>Smartha</option>
+                    <option>Deshastha</option>
+                    <option>Havyaka</option>
+
+                </select>
+
+                <input id="dob" type="date" class="input">
+
+                <input id="phone" placeholder="Phone Number" class="input">
+
+                <select id="height" class="input">
+
+                    <option value="">Select Height</option>
+
+                    <option value="150">4'11"</option>
+                    <option value="155">5'1"</option>
+                    <option value="160">5'3"</option>
+                    <option value="165">5'5"</option>
+                    <option value="170">5'7"</option>
+                    <option value="175">5'9"</option>
+                    <option value="180">5'11"</option>
+                    <option value="185">6'1"</option>
+
+                </select>
+
+                <input id="education" placeholder="Education" class="input">
+
+                <input id="profession" placeholder="Profession" class="input">
+
+                <select id="salary" class="input">
+
+                    <option value="" selected disabled>Select Salary</option>
+
+                    <option value="Below 3 LPA">No Income</option>
+                    <option value="Below 3 LPA">Below 3 LPA</option>
+                    <option value="3-5 LPA">3-5 LPA</option>
+                    <option value="5-10 LPA">5-10 LPA</option>
+                    <option value="10-20 LPA">10-20 LPA</option>
+                    <option value="20+ LPA">20+ LPA</option>
+
+                </select>
+
+                <input id="location" placeholder="Location" class="input">
+
+                <select id="nakshatra" class="input">
+
+                    <option value="">Select Nakshatra</option>
+                    <option>അശ്വതി</option>
+                    <option>ഭരണി</option>
+                    <option>കാർത്തിക</option>
+                    <option>രോഹിണി</option>
+                    <option>മകയിരം</option>
+                    <option>തിരുവാതിര</option>
+                    <option>പുണർതം</option>
+                    <option>പൂയം</option>
+                    <option>ആയില്യം</option>
+                    <option>മകം</option>
+                    <option>പൂരം</option>
+                    <option>ഉത്രം</option>
+                    <option>അത്തം</option>
+                    <option>ചിത്തിര</option>
+                    <option>ചോതി</option>
+                    <option>വിശാഖം</option>
+                    <option>അനിഴം</option>
+                    <option>തൃകേട്ട</option>
+                    <option>മൂലം</option>
+                    <option>പൂരാടം</option>
+                    <option>ഉത്രാടം</option>
+                    <option>തിരുവോണം</option>
+                    <option>അവിട്ടം</option>
+                    <option>ചതയം</option>
+                    <option>പൂരൂരുട്ടാതി</option>
+                    <option>ഉതൃട്ടാതി</option>
+                    <option>രേവതി</option>
+
+                </select>
+
+                <select id="rashi" class="input">
+
+                    <option value="">Select Rashi</option>
+
+                    <option>മേടം</option>
+                    <option>എടവം</option>
+                    <option>മിഥുനം</option>
+                    <option>കർക്കിടകം</option>
+                    <option>ചിങ്ങം</option>
+                    <option>കന്നി</option>
+                    <option>തുലാം</option>
+                    <option>വൃശ്ചികം</option>
+                    <option>ധനു</option>
+                    <option>മകരം</option>
+                    <option>കുംഭം</option>
+                    <option>മീനം</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="mt-8 space-x-4">
+
+                <button id="editBtn" onclick="enableEdit()" class="bg-yellow-400 text-black px-6 py-2 rounded">
+
+                    Edit Profile
+
+                </button>
+
+                <button id="saveBtn" onclick="updateProfile()" class="bg-green-500 px-6 py-2 rounded hidden">
+
+                    Save
+
+                </button>
+
+                <button id="cancelBtn" onclick="disableEdit()" class="bg-gray-500 px-6 py-2 rounded hidden">
+
+                    Cancel
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        /* particles */
+
+        tsParticles.load("particles", {
+            particles: {
+                number: { value: 60 },
+                color: { value: "#ffffff" },
+                links: { enable: true, color: "#ffffff", opacity: 0.1 },
+                move: { enable: true, speed: 1 },
+                size: { value: 2 },
+                opacity: { value: 0.5 }
+            },
+            background: { color: "transparent" }
+        })
+
+        const API = "http://localhost:5000"
+        const token = localStorage.getItem("token")
+
+        if (!token) {
+            window.location = "login.html"
+        }
+
+        function logout() {
+            localStorage.clear()
+            window.location = "index.html"
+        }
+
+
+        /* edit mode */
+
+        function enableEdit() {
+
+            document.querySelectorAll(".input").forEach(i => i.disabled = false)
+
+            document.getElementById("saveBtn").classList.remove("hidden")
+            document.getElementById("cancelBtn").classList.remove("hidden")
+            document.getElementById("editBtn").classList.add("hidden")
+
+        }
+
+        function disableEdit() {
+
+            document.querySelectorAll(".input").forEach(i => i.disabled = true)
+
+            document.getElementById("saveBtn").classList.add("hidden")
+            document.getElementById("cancelBtn").classList.add("hidden")
+            document.getElementById("editBtn").classList.remove("hidden")
+
+        }
+
+
+        /* PROFILE LOAD */
+
+        async function loadProfile() {
+
+            const res = await fetch(API + "/api/profile/me", {
+                headers: { Authorization: token }
+            })
+
+            const user = await res.json()
+
+            document.getElementById("name").value = user.name || ""
+            document.getElementById("gender").value = user.gender || ""
+            document.getElementById("phone").value = user.phone || ""
+            document.getElementById("education").value = user.education || ""
+            document.getElementById("profession").value = user.profession || ""
+            document.getElementById("salary").value = user.salary || ""
+            document.getElementById("location").value = user.location || ""
+            document.getElementById("nakshatra").value = user.nakshatra || ""
+            document.getElementById("rashi").value = user.rashi || ""
+            document.getElementById("height").value = user.height || ""
+            document.getElementById("community").value = user.community || ""
+
+            if (user.dob) {
+
+                const d = new Date(user.dob)
+
+                const year = d.getFullYear()
+                const month = String(d.getMonth() + 1).padStart(2, '0')
+                const day = String(d.getDate()).padStart(2, '0')
+
+                document.getElementById("dob").value = `${year}-${month}-${day}`
+
+            }
+            if (user.profile_photo) {
+                document.getElementById("photoPreview").src =
+                    API + "/uploads/" + user.profile_photo
+            }
+
+            disableEdit()
+
+            calculateProgress()
+
+        }
+
+
+        /* PROFILE UPDATE */
+
+        async function updateProfile() {
+
+            await fetch(API + "/api/profile/update", {
+
+                method: "PUT",
+
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: token
+                },
+
+                body: JSON.stringify({
+
+                    name: document.getElementById("name").value,
+                    gender: document.getElementById("gender").value,
+                    community: document.getElementById("community").value,
+                    dob: document.getElementById("dob").value,
+                    phone: document.getElementById("phone").value,
+                    education: document.getElementById("education").value,
+                    profession: document.getElementById("profession").value,
+                    salary: document.getElementById("salary").value,
+                    location: document.getElementById("location").value,
+                    nakshatra: document.getElementById("nakshatra").value,
+                    rashi: document.getElementById("rashi").value,
+                    height: document.getElementById("height").value
+
+
+                })
+
+            })
+            await uploadPhoto()
+
+            alert("Profile Updated")
+
+            disableEdit()
+
+            calculateProgress()
+
+        }
+
+
+        /* PROFILE PROGRESS */
+
+        function calculateProgress() {
+
+            const fields = [
+                "name", "gender", "dob", "phone", "education", "profession",
+                "salary", "location", "nakshatra", "rashi", "height"
+            ]
+
+            let filled = 0
+
+            fields.forEach(id => {
+                if (document.getElementById(id).value) {
+                    filled++
+                }
+            })
+
+            const percent = Math.round((filled / fields.length) * 100)
+
+            document.getElementById("progressBar").style.width = percent + "%"
+            document.getElementById("progressText").innerText = percent + "%"
+
+        }
+        async function uploadPhoto() {
+
+            const file = document.getElementById("photo").files[0]
+
+            if (!file) return
+
+            const formData = new FormData()
+
+            formData.append("photo", file)
+
+            await fetch(API + "/api/profile/upload-photo", {
+
+                method: "POST",
+
+                headers: {
+                    Authorization: token
+                },
+
+                body: formData
+
+            })
+
+        }
+
+        loadProfile()
+        document.getElementById("photo").addEventListener("change", function () {
+
+            const file = this.files[0]
+
+            if (!file) return
+
+            const reader = new FileReader()
+
+            reader.onload = function (e) {
+
+                document.getElementById("photoPreview").src = e.target.result
+
+            }
+
+            reader.readAsDataURL(file)
+
+        })
+
+    </script>
+
+</body>
+
+</html>

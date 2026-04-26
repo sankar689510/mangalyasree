@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Matches</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+
+    <style>
+        body {
+            background: #020617;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* particles */
+
+        #particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* blobs */
+
+        .blob {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #facc15, #f59e0b);
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: .25;
+            animation: moveBlob 20s infinite alternate;
+        }
+
+        .blob2 {
+            background: radial-gradient(circle, #38bdf8, #6366f1);
+            top: 400px;
+            right: -100px;
+            animation-duration: 25s;
+        }
+
+        @keyframes moveBlob {
+            from {
+                transform: translateY(0)
+            }
+
+            to {
+                transform: translateY(-200px)
+            }
+        }
+
+        /* glass cards */
+
+        .match-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: .3s;
+        }
+
+        .match-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .4);
+        }
+
+        .match-photo {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .match-content {
+            padding: 20px;
+        }
+
+        .match-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .match-score {
+            color: #facc15;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .match-info {
+            font-size: 14px;
+            opacity: .85;
+        }
+
+        .actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-interest {
+            background: #22c55e;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 6px;
+        }
+
+        .btn-view {
+            background: #3b82f6;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 6px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div id="particles"></div>
+    <div class="blob"></div>
+    <div class="blob blob2"></div>
+
+
+    <!-- NAVBAR -->
+
+    <nav class="flex justify-between items-center px-10 py-6 bg-white/10 backdrop-blur">
+
+        <a href="dashboard.html"
+            class="flex items-center gap-3 h-12 object-contain hover:scale-105 transition cursor-pointer">
+
+            <img src="images/logo.png" alt="Mangalyasree" class="h-12 object-contain cursor-pointer">
+
+        </a>
+
+        <div class="space-x-6">
+
+            <a href="dashboard.html" class="px-4 py-2 rounded-lg bg-yellow-400 text-black font-semibold 
+hover:bg-yellow-300 hover:scale-105 hover:shadow-lg transition duration-200">Home</a>
+            <a href=" interests.html" class="px-4 py-2 rounded-lg bg-yellow-400 text-black font-semibold 
+hover:bg-yellow-300 hover:scale-105 hover:shadow-lg transition duration-200">Interests</a>
+            <a href=" profile.html" class="px-4 py-2 rounded-lg bg-yellow-400 text-black font-semibold 
+hover:bg-yellow-300 hover:scale-105 hover:shadow-lg transition duration-200">Profile</a>
+
+            <button onclick="logout()"
+                class="px-4 py-2 rounded-lg bg-red-500 hover:bg-red-600 hover:scale-105 transition">
+                Logout
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <div class="max-w-6xl mx-auto mt-10 px-6">
+
+        <h1 class="text-3xl font-bold mb-6">
+            Browse Matches
+        </h1>
+
+
+        <!-- SEARCH -->
+
+        <div class="flex gap-4 mb-8">
+
+            <input id="location" placeholder="Location" class="p-2 rounded text-black">
+
+            <input id="education" placeholder="Education" class="p-2 rounded text-black">
+
+            <button onclick="searchMatches()" class="bg-yellow-400 text-black px-4 py-2 rounded">
+
+                Search
+
+            </button>
+
+        </div>
+
+
+        <!-- RESULTS -->
+
+        <div id="results" class="grid md:grid-cols-3 gap-8">
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+
+        /* particles */
+
+        tsParticles.load("particles", {
+            particles: {
+                number: { value: 60 },
+                color: { value: "#ffffff" },
+                links: { enable: true, color: "#ffffff", opacity: 0.1 },
+                move: { enable: true, speed: 1 },
+                size: { value: 2 },
+                opacity: { value: 0.5 }
+            },
+            background: { color: "transparent" }
+        })
+
+
+        const API = "http://localhost:5000"
+        const token = localStorage.getItem("token")
+
+        if (!token) {
+            window.location = "login.html"
+        }
+
+        function logout() {
+            localStorage.clear()
+            window.location = "index.html"
+        }
+
+
+
+        async function searchMatches() {
+
+            const location = document.getElementById("location").value
+            const education = document.getElementById("education").value
+
+            let url = API + "/api/matches/search?"
+
+            if (location) url += "location=" + location + "&"
+            if (education) url += "education=" + education + "&"
+
+            const res = await fetch(url, {
+                headers: { Authorization: token }
+            })
+
+            const users = await res.json()
+
+            const results = document.getElementById("results")
+
+            results.innerHTML = ""
+
+            if (users.length === 0) {
+
+                results.innerHTML = "<p>No matches found</p>"
+                return
+
+            }
+
+            users.forEach(u => {
+
+                results.innerHTML += `
+
+<div class="match-card">
+
+<img class="match-photo"
+src="http://localhost:5000/uploads/${u.profile_photo || 'default.png'}"
+onerror="this.src='images/default-user.png'">
+
+<div class="match-content">
+
+<div class="match-name">
+${u.name || "User"}
+</div>
+
+<div class="match-score">
+Match Score: ${u.score || 0}%
+</div>
+
+<div class="match-info">
+Education: ${u.education || "-"}
+</div>
+
+<div class="match-info">
+Profession: ${u.profession || "-"}
+</div>
+
+<div class="match-info">
+Location: ${u.location || "-"}
+</div>
+
+<div class="actions">
+
+<button class="btn-interest"
+onclick="sendInterest(${u.id})">
+Send Interest
+</button>
+
+<button class="btn-view"
+onclick="viewProfile(${u.id})">
+View Profile
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+`
+
+            })
+
+        }
+
+
+
+        async function sendInterest(id) {
+
+            const res = await fetch(API + "/api/interests/send", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: token
+                },
+
+                body: JSON.stringify({ receiver_id: id })
+
+            })
+
+            const data = await res.json()
+
+            alert(data.message)
+
+        }
+
+
+        function viewProfile(id) {
+            window.location = "view-profile.html?id=" + id
+        }
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+
+        window.onload = function () {
+            window.scrollTo(0, 0);
+        };
+
+        searchMatches()
+
+    </script>
+
+</body>
+
+</html>

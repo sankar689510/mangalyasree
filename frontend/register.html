@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Register - Mangalyasree</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #020617, #1e293b);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: white;
+        }
+
+        /* glow blobs */
+
+        .blob {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #facc15, #f59e0b);
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: .25;
+            animation: moveBlob 20s infinite alternate;
+        }
+
+        .blob2 {
+            background: radial-gradient(circle, #38bdf8, #6366f1);
+            right: -100px;
+            top: 300px;
+            animation-duration: 25s;
+        }
+
+        @keyframes moveBlob {
+            from {
+                transform: translateY(0)
+            }
+
+            to {
+                transform: translateY(-200px)
+            }
+        }
+
+        /* glass card */
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 40px;
+            width: 380px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .4);
+        }
+
+        .input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            color: black;
+            margin-top: 10px;
+        }
+
+        #particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        .progress {
+            height: 6px;
+            border-radius: 4px;
+            background: #555;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #facc15;
+            width: 33%;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .strength {
+            height: 6px;
+            border-radius: 4px;
+            margin-top: 5px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div id="particles"></div>
+
+    <div class="blob"></div>
+    <div class="blob blob2"></div>
+
+
+    <div class="card">
+
+        <h2 class="text-2xl font-bold text-center mb-4">
+            Create Account
+        </h2>
+
+        <div class="progress">
+            <div id="progressBar" class="progress-bar"></div>
+        </div>
+
+
+        <!-- STEP 1 -->
+
+        <div id="step1" class="step active">
+
+            <input id="name" placeholder="Full Name" class="input">
+
+            <select id="gender" class="input">
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+
+            <button onclick="nextStep(2)"
+                class="w-full mt-4 bg-yellow-400 text-black py-2 rounded hover:scale-105 transition">
+
+                Next
+
+            </button>
+
+        </div>
+
+
+        <!-- STEP 2 -->
+
+        <div id="step2" class="step">
+
+            <input id="email" placeholder="Email" class="input">
+
+            <div class="relative">
+
+                <input id="password" type="password" placeholder="Password" class="input pr-10"
+                    oninput="checkStrength()">
+
+                <span onclick="togglePassword()" class="absolute right-3 top-3 cursor-pointer text-black">
+                    👁
+                </span>
+
+                <div id="strengthBar" class="strength bg-gray-400 w-full"></div>
+
+            </div>
+
+            <div class="flex justify-between mt-4">
+
+                <button onclick="nextStep(1)" class="bg-gray-500 px-4 py-2 rounded">
+                    Back
+                </button>
+
+                <button onclick="nextStep(3)" class="bg-yellow-400 text-black px-4 py-2 rounded">
+                    Next
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- STEP 3 -->
+
+        <div id="step3" class="step text-center">
+
+            <p class="text-gray-300 mb-4">
+                Click below to create your account
+            </p>
+
+            <button id="registerBtn" onclick="register()"
+                class="w-full bg-yellow-400 text-black py-2 rounded hover:scale-105 transition">
+
+                Create Account
+
+            </button>
+
+            <p id="errorMsg" class="text-red-400 text-sm text-center hidden mt-3">
+                Registration failed
+            </p>
+
+            <p class="text-sm text-gray-300 mt-4">
+
+                Already have an account?
+
+                <a href="login.html" class="text-yellow-400">
+                    Login
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        /* particles */
+
+        tsParticles.load("particles", {
+            particles: {
+                number: { value: 60 },
+                color: { value: "#ffffff" },
+                links: { enable: true, color: "#ffffff", opacity: 0.1 },
+                move: { enable: true, speed: 1 },
+                size: { value: 2 },
+                opacity: { value: 0.5 }
+            },
+            background: { color: "transparent" }
+        })
+
+        /* step navigation */
+
+        function nextStep(step) {
+
+            document.querySelectorAll(".step").forEach(s => s.classList.remove("active"))
+
+            document.getElementById("step" + step).classList.add("active")
+
+            document.getElementById("progressBar").style.width = (step * 33) + "%"
+
+        }
+
+
+        /* password toggle */
+
+        function togglePassword() {
+
+            const input = document.getElementById("password")
+
+            input.type = input.type === "password" ? "text" : "password"
+
+        }
+
+
+        /* password strength */
+
+        function checkStrength() {
+
+            const password = document.getElementById("password").value
+            const bar = document.getElementById("strengthBar")
+
+            let strength = 0
+
+            if (password.length > 5) strength++
+            if (password.match(/[A-Z]/)) strength++
+            if (password.match(/[0-9]/)) strength++
+            if (password.match(/[^A-Za-z0-9]/)) strength++
+
+            const colors = ["red", "orange", "yellow", "green"]
+
+            bar.style.background = colors[strength - 1] || "gray"
+
+            bar.style.width = (strength * 25) + "%"
+
+        }
+
+
+        /* register */
+
+        const API = "http://localhost:5000"
+
+        async function register() {
+
+            const name = document.getElementById("name").value
+            const email = document.getElementById("email").value
+            const password = document.getElementById("password").value
+            const gender = document.getElementById("gender").value
+
+            const btn = document.getElementById("registerBtn")
+
+            btn.innerHTML = "Creating..."
+            btn.disabled = true
+
+            try {
+
+                const res = await fetch(API + "/api/auth/register", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        name, email, password, gender
+                    })
+
+                })
+
+                if (!res.ok) {
+                    throw new Error()
+                }
+
+                window.location = "profile.html"
+
+            } catch (err) {
+
+                document.getElementById("errorMsg").classList.remove("hidden")
+                btn.innerHTML = "Create Account"
+                btn.disabled = false
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
